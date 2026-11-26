@@ -1,0 +1,14 @@
+{
+  "name": "nightcap",
+  "version": "1.0.0",
+  "description": "Order drinks at a bar or night club from your phone, get alerted when they're ready, with 21+ age verification.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

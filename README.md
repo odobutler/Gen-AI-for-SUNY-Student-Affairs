@@ -86,3 +86,7 @@ home_value_prediction/
   example_home.json      # sample input for predict.py
   tests/                 # pytest smoke tests
 ```
+
+## Other projects in this repo
+
+- [`nightcap/`](nightcap/README.md): a mobile drink-ordering app for bars with alerts when drinks are ready and 21+ age verification.

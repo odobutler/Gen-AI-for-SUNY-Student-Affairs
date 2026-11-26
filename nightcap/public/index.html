@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0b14">
+  <title>Nightcap</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">🍸 <span>Nightcap</span></div>
+    <button id="ordersBtn" class="ghost small hidden">My orders</button>
+  </header>
+
+  <main>
+    <!-- 1. Age gate -->
+    <section id="ageGate" class="hidden">
+      <h1>Verify your age</h1>
+      <p class="sub">You must be <strong id="minAge">21</strong> or older to order. Your ID will be checked again by the bartender when you pick up.</p>
+      <form id="verifyForm" class="card" novalidate>
+        <label for="name">Name (as shown on ID)</label>
+        <input id="name" autocomplete="name" required maxlength="60">
+
+        <label for="dob">Date of birth</label>
+        <input id="dob" type="date" required>
+
+        <label for="idType">ID type</label>
+        <select id="idType" required>
+          <option value="">Choose…</option>
+          <option value="drivers_license">Driver's license</option>
+          <option value="state_id">State ID</option>
+          <option value="passport">Passport</option>
+          <option value="military_id">Military ID</option>
+        </select>
+
+        <label for="idLast4">Last 4 characters of ID number</label>
+        <input id="idLast4" inputmode="text" maxlength="4" autocomplete="off" required>
+
+        <label class="check"><input id="attest" type="checkbox">
+          I confirm this information matches my government-issued photo ID. I understand my ID will be checked before I receive any drink, and that misrepresenting my age may be a crime.</label>
+
+        <div id="verifyError" class="error hidden"></div>
+        <button class="block" type="submit">Verify &amp; continue</button>
+      </form>
+    </section>
+
+    <!-- 2. Menu -->
+    <section id="menuView" class="hidden">
+      <h1>Hi, <span id="hiName"></span></h1>
+      <p class="sub">Order from your phone. We'll alert you when it's ready.</p>
+      <div id="tabs" class="tabs"></div>
+      <div id="menuList" class="card" style="margin-top:12px"></div>
+      <p class="notice">Please drink responsibly. Max 6 drinks per order.</p>
+    </section>
+
+    <!-- 3. Checkout -->
+    <section id="checkoutView" class="hidden">
+      <h1>Review order</h1>
+      <div id="checkoutLines" class="card"></div>
+      <p class="notice">Demo payment — no card is charged. Swap in Stripe, Apple Pay or Google Pay in production.</p>
+      <div id="checkoutError" class="error hidden"></div>
+      <button id="payBtn" class="block">Pay &amp; place order</button>
+      <button id="backBtn" class="block ghost">Back to menu</button>
+    </section>
+
+    <!-- 4. Orders / status -->
+    <section id="ordersView" class="hidden">
+      <h1>Your orders</h1>
+      <p class="sub" id="notifyHint">Keep this page open — your phone will buzz when your drink is ready.</p>
+      <button id="enableNotify" class="ghost small hidden">🔔 Enable notifications</button>
+      <div id="orderList" style="margin-top:14px"></div>
+      <button id="orderMore" class="block ghost">Order another round</button>
+    </section>
+
+    <!-- Locked -->
+    <section id="lockedView" class="hidden">
+      <h1>Sorry</h1>
+      <div class="card"><p id="lockedMsg" style="margin:0"></p></div>
+    </section>
+  </main>
+
+  <div id="cartbar" class="cartbar hidden">
+    <div class="inner">
+      <div class="summary"><strong id="cartTotal">$0.00</strong><span id="cartCount">0 drinks</span></div>
+      <button id="checkoutBtn">Checkout</button>
+    </div>
+  </div>
+
+  <div id="readyAlert" class="alert-overlay hidden" role="alertdialog" aria-live="assertive">
+    <div>
+      <div class="big">🍹</div>
+      <h1>Your drink is ready!</h1>
+      <p>Head to the bar and show this code with your ID.</p>
+      <div class="code" id="readyCode"></div>
+      <p class="muted" id="readyNumber"></p>
+      <button id="dismissAlert" class="block">Got it</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
